@@ -312,9 +312,8 @@ export const Home = () => {
             className="font-display font-black leading-[0.82] tracking-tight text-gray-900 dark:text-white uppercase mb-8"
             style={{ fontSize: 'clamp(4.5rem, 11vw, 9.5rem)' }}
           >
-            COLE<br />
-            <span className="text-yellow-500 italic">CIONE</span><br />
-            A EMOÇÃO
+            COLECIONE<br />
+            <span className="text-yellow-500 italic">A EMOÇÃO</span>
           </motion.h1>
 
           <motion.p
