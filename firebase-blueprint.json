@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the application",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "email"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "A user's address",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "name": { "type": "string" },
+        "street": { "type": "string" },
+        "number": { "type": "string" },
+        "complement": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "cep": { "type": "string" }
+      },
+      "required": ["user_id", "name", "street", "number", "neighborhood", "city", "state", "cep"]
+    },
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "A user's payment method",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "holder_name": { "type": "string" },
+        "last4": { "type": "string" },
+        "brand": { "type": "string" },
+        "expiry_month": { "type": "string" },
+        "expiry_year": { "type": "string" }
+      },
+      "required": ["user_id", "holder_name", "last4", "brand", "expiry_month", "expiry_year"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A user's order",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "date": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string" },
+        "paymentMethod": { "type": "string" }
+      },
+      "required": ["user_id", "date", "items", "total", "status", "paymentMethod"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "A discount coupon",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "type": { "type": "string" },
+        "value": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "usedBy": { "type": "array" }
+      },
+      "required": ["code", "type", "value", "isActive"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles"
+    },
+    "/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/Address" },
+      "description": "Stores user addresses"
+    },
+    "/paymentMethods/{paymentMethodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethod" },
+      "description": "Stores user payment methods"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Stores user orders"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Stores discount coupons"
+    }
+  }
+}
